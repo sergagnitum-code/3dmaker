@@ -12,16 +12,20 @@
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://sergagnitum-code.github.io/3dmaker/konstruktor/" />
     <meta property="og:title" content="Конструктор іменного брелока — 3D-друк Хмельницький" />
-    <meta property="og:description" content="Створіть іменний брелок онлайн: кирилиця або латиниця, форма, кольори PLA і жива 3D-модель. 120 грн, два — 200 грн." />
+    <meta property="og:description" content="Створіть іменний брелок онлайн: кирилиця або латиниця, пара з двома іменами, форма, кольори і жива 3D-модель. 120 грн, два — 200 грн, пара — 180 грн." />
     <meta property="og:url" content="https://sergagnitum-code.github.io/3dmaker/konstruktor/" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://sergagnitum-code.github.io/3dmaker/og/23_brelok_imeni.jpg" />
+    <meta property="og:image" content="https://sergagnitum-code.github.io/3dmaker/og/konstruktor.jpg" />
     <meta property="og:image:alt" content="Конструктор іменного брелока 3Dmaker" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="uk_UA" />
+    <meta property="og:site_name" content="3Dmaker" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Конструктор іменного брелока — 3D-друк Хмельницький" />
-    <meta name="twitter:description" content="Створіть іменний брелок онлайн і замовте друк у Хмельницькому. 120 грн, два — 200 грн." />
-    <meta name="twitter:image" content="https://sergagnitum-code.github.io/3dmaker/og/23_brelok_imeni.jpg" />
+    <meta name="twitter:description" content="Створіть іменний брелок онлайн і замовте друк у Хмельницькому. 120 грн, два — 200 грн, пара — 180 грн." />
+    <meta name="twitter:image" content="https://sergagnitum-code.github.io/3dmaker/og/konstruktor.jpg" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Конструктор іменного брелока","url":"https://sergagnitum-code.github.io/3dmaker/konstruktor/","applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":"uk-UA","description":"Онлайн-конструктор іменного брелока з 3D-переглядом. Друк у Хмельницькому, доставка Новою поштою.","offers":{"@type":"Offer","priceCurrency":"UAH","price":"120","availability":"https://schema.org/InStock","url":"https://sergagnitum-code.github.io/3dmaker/konstruktor/"},"provider":{"@type":"LocalBusiness","name":"3Dmaker","telephone":"+380932817573","address":{"@type":"PostalAddress","addressLocality":"Хмельницький","addressCountry":"UA"}}}</script>
     <link rel="stylesheet" href="/3dmaker/assets/index-4oVDwGrN.css" />
     <link rel="stylesheet" href="/3dmaker/assets/konstruktor.css" />
@@ -54,7 +58,7 @@
         <div class="section-head">
           <p class="eyebrow">Конструктор</p>
           <h1>Конструктор іменного брелока</h1>
-          <p>Введіть ім’я кирилицею або латиницею, оберіть форму й кольори. Модель одразу видно в 3D. Один брелок — 120 грн, два — 200 грн. Виготовлення 1–2 дні, доставка Новою поштою за тарифами перевізника.</p>
+          <p>Введіть ім’я кирилицею або латиницею, оберіть форму, шрифт і кольори. Модель одразу видно в 3D. Один брелок — 120 грн, два — 200 грн, пара з двома іменами — 180 грн. Виготовлення 1–2 дні, доставка Новою поштою за тарифами перевізника.</p>
         </div>
         <div class="konstruktor-layout">
           <section class="preview-card" aria-label="3D-перегляд брелока">
@@ -62,12 +66,27 @@
             <div class="preview-status" id="preview-status">Готуємо 3D-перегляд…</div>
           </section>
           <section class="config-card">
+            <div class="field">Режим
+              <div class="choice-row">
+                <button class="choice active" type="button" data-mode="single">Один брелок</button>
+                <button class="choice" type="button" data-mode="pair">Пара брелоків</button>
+              </div>
+            </div>
             <label>Ім’я або напис
               <input id="field-text" type="text" maxlength="12" autocomplete="off" />
+            </label>
+            <label id="pair-name-wrap" hidden>Друге ім’я для пари
+              <input id="field-text2" type="text" maxlength="12" autocomplete="off" />
             </label>
             <label>Другий рядок або дата, необов’язково
               <input id="field-line2" type="text" maxlength="12" autocomplete="off" placeholder="наприклад 14.02" />
             </label>
+            <div class="field">Шрифт
+              <div class="choice-row">
+                <button class="choice active" type="button" data-font="cyrillic">Кирилиця</button>
+                <button class="choice" type="button" data-font="latin">Латиниця</button>
+              </div>
+            </div>
             <div class="field">Форма
               <div class="choice-row">
                 <button class="choice active" type="button" data-shape="rounded">Прямокутник</button>
@@ -88,7 +107,7 @@
             <div class="price-box">
               <strong id="price-total">120 грн</strong>
               <span id="price-note">1 брелок — 120 грн</span>
-              <span>Серце коштує так само. Доставка Новою поштою — за тарифами перевізника.</span>
+              <span>Серце коштує так само. Пара з двома іменами — 180 грн. Доставка Новою поштою — за тарифами перевізника.</span>
             </div>
             <pre class="order-summary" id="order-summary"></pre>
             <div class="hero-actions">
@@ -96,6 +115,7 @@
               <a class="btn btn-ghost" id="btn-viber" href="viber://chat?number=%2B380932817573">Замовити в Viber</a>
               <a class="btn btn-ghost" id="btn-phone" href="tel:+380932817573">+38 093 281 75 73</a>
             </div>
+            <button class="btn btn-ghost" id="btn-share" type="button">Скопіювати посилання на дизайн</button>
             <button class="btn btn-ghost" id="btn-stl" type="button">Завантажити STL</button>
             <p class="hint">Немає принтера? Надрукуємо за 1–2 дні. Telegram: <a href="https://t.me/AgnitSet" target="_blank" rel="noreferrer">@AgnitSet</a>.</p>
           </section>

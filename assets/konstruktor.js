@@ -22,15 +22,24 @@ const SHAPES = [
 ];
 
 const state = {
+  mode: "single",
   text: "Олена",
+  text2: "Макс",
   line2: "",
   shape: "rounded",
+  font: "cyrillic",
   base: "red",
   textColor: "white",
   qty: 1,
 };
 
+const FONTS = {
+  cyrillic: "/3dmaker/fonts/DejaVuSans-Bold.ttf",
+  latin: "/3dmaker/fonts/LiberationSans-Bold.ttf",
+};
+
 let font = null;
+const fontCache = {};
 let renderer, scene, camera, controls, modelGroup;
 let statusEl;
 
@@ -48,17 +57,21 @@ function shapeName(id) {
 
 function priceFor(qty) {
   const n = Math.max(1, Number(qty) || 1);
+  if (state.mode === "pair") return n * 180;
   return Math.floor(n / 2) * 200 + (n % 2) * 120;
 }
 
 function orderSummary() {
   const lines = [
     "Замовлення з конструктора 3Dmaker",
+    `Режим: ${state.mode === "pair" ? "пара брелоків" : "один брелок"}`,
     `Напис: ${state.text || "—"}`,
   ];
+  if (state.mode === "pair") lines.push(`Друге ім’я: ${state.text2 || "—"}`);
   if (state.line2.trim()) lines.push(`Другий рядок: ${state.line2.trim()}`);
   lines.push(
     `Форма: ${shapeName(state.shape)}`,
+    `Шрифт: ${state.font === "latin" ? "латиниця" : "кирилиця"}`,
     `Колір основи: ${colorName(state.base)}`,
     `Колір напису: ${colorName(state.textColor)}`,
     `Кількість: ${state.qty}`,
@@ -229,6 +242,30 @@ function buildModel() {
   return wrap;
 }
 
+function buildPairModel() {
+  const wrap = new THREE.Group();
+  const leftStateText = state.text;
+  const rightText = state.text2 || "Ім'я";
+  const left = buildSingleNamed(leftStateText);
+  const right = buildSingleNamed(rightText);
+  left.position.x = -24;
+  right.position.x = 24;
+  left.rotation.set(-0.35, 0, 0);
+  right.rotation.set(-0.35, 0, 0);
+  wrap.add(left);
+  wrap.add(right);
+  wrap.scale.setScalar(0.78);
+  return wrap;
+}
+
+function buildSingleNamed(name) {
+  const previous = state.text;
+  state.text = name;
+  const model = buildModel();
+  state.text = previous;
+  return model;
+}
+
 function refreshModel() {
   if (!scene) return;
   if (modelGroup) {
@@ -238,17 +275,26 @@ function refreshModel() {
       if (obj.material) obj.material.dispose();
     });
   }
-  modelGroup = buildModel();
+  modelGroup = state.mode === "pair" ? buildPairModel() : buildModel();
   scene.add(modelGroup);
+  if (camera) {
+    camera.position.set(0, state.mode === "pair" ? 8 : 8, state.mode === "pair" ? 96 : 62);
+    controls?.update();
+  }
 }
 
 function updateUi() {
   const price = priceFor(state.qty);
   document.getElementById("price-total").textContent = `${price} грн`;
   document.getElementById("price-note").textContent =
-    state.qty === 1
-      ? "1 брелок — 120 грн"
-      : `${state.qty} шт. за правилом: два — 200 грн`;
+    state.mode === "pair"
+      ? `${state.qty} пар. × 180 грн`
+      : state.qty === 1
+        ? "1 брелок — 120 грн"
+        : `${state.qty} шт. за правилом: два — 200 грн`;
+  const pairWrap = document.getElementById("pair-name-wrap");
+  if (pairWrap) pairWrap.hidden = state.mode !== "pair";
+  syncShareUrl();
   document.getElementById("order-summary").textContent = orderSummary();
   const tg = document.getElementById("btn-telegram");
   tg.href = telegramUrl();
@@ -303,15 +349,23 @@ function canvasStats() {
 
 function bindUi() {
   const textInput = document.getElementById("field-text");
+  const text2Input = document.getElementById("field-text2");
   const line2Input = document.getElementById("field-line2");
   const qtyInput = document.getElementById("field-qty");
   textInput.value = state.text;
+  if (text2Input) text2Input.value = state.text2;
   line2Input.value = state.line2;
   qtyInput.value = String(state.qty);
 
   textInput.addEventListener("input", () => {
     state.text = textInput.value.slice(0, 12);
     textInput.value = state.text;
+    refreshModel();
+    updateUi();
+  });
+  text2Input?.addEventListener("input", () => {
+    state.text2 = text2Input.value.slice(0, 12);
+    text2Input.value = state.text2;
     refreshModel();
     updateUi();
   });
@@ -331,6 +385,23 @@ function bindUi() {
     btn.addEventListener("click", () => {
       state.shape = btn.dataset.shape;
       document.querySelectorAll("[data-shape]").forEach((b) => b.classList.toggle("active", b === btn));
+      refreshModel();
+      updateUi();
+    });
+  });
+  document.querySelectorAll("[data-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.mode = btn.dataset.mode;
+      document.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+      refreshModel();
+      updateUi();
+    });
+  });
+  document.querySelectorAll("[data-font]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      state.font = btn.dataset.font;
+      document.querySelectorAll("[data-font]").forEach((b) => b.classList.toggle("active", b === btn));
+      await loadFont();
       refreshModel();
       updateUi();
     });
@@ -367,6 +438,15 @@ function bindUi() {
     window.location.href = "viber://chat?number=%2B380932817573";
   });
   document.getElementById("btn-stl").addEventListener("click", downloadStl);
+  document.getElementById("btn-share")?.addEventListener("click", async () => {
+    const url = shareUrl();
+    try {
+      await navigator.clipboard.writeText(url);
+      setStatus("Посилання на дизайн скопійовано");
+    } catch {
+      setStatus(url);
+    }
+  });
 
   const menuBtn = document.querySelector(".menu-btn");
   const nav = document.getElementById("site-nav");
@@ -416,16 +496,63 @@ function initScene() {
   tick();
 }
 
+function shareUrl() {
+  const url = new URL("/3dmaker/konstruktor/", window.location.origin);
+  url.searchParams.set("mode", state.mode);
+  url.searchParams.set("text", state.text);
+  if (state.mode === "pair") url.searchParams.set("text2", state.text2);
+  if (state.line2.trim()) url.searchParams.set("line2", state.line2.trim());
+  url.searchParams.set("shape", state.shape);
+  url.searchParams.set("font", state.font);
+  url.searchParams.set("base", state.base);
+  url.searchParams.set("textColor", state.textColor);
+  url.searchParams.set("qty", String(state.qty));
+  return url.toString();
+}
+
+function syncShareUrl() {
+  if (!window.history?.replaceState) return;
+  window.history.replaceState(null, "", shareUrl());
+}
+
+function readShareUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const mode = params.get("mode");
+  if (mode === "pair" || mode === "single") state.mode = mode;
+  if (params.get("text")) state.text = params.get("text").slice(0, 12);
+  if (params.get("text2")) state.text2 = params.get("text2").slice(0, 12);
+  if (params.get("line2")) state.line2 = params.get("line2").slice(0, 12);
+  const shape = params.get("shape");
+  if (SHAPES.some((s) => s.id === shape)) state.shape = shape;
+  const fontId = params.get("font");
+  if (fontId === "latin" || fontId === "cyrillic") state.font = fontId;
+  const base = params.get("base");
+  if (COLORS.some((c) => c.id === base)) state.base = base;
+  const textColor = params.get("textColor");
+  if (COLORS.some((c) => c.id === textColor)) state.textColor = textColor;
+  if (params.get("qty")) state.qty = Math.min(20, Math.max(1, Number(params.get("qty")) || 1));
+}
+
 async function loadFont() {
-  const res = await fetch("/3dmaker/fonts/NotoSans-Bold.ttf");
+  const path = FONTS[state.font] || FONTS.cyrillic;
+  if (fontCache[path]) {
+    font = fontCache[path];
+    return;
+  }
+  const res = await fetch(path);
   if (!res.ok) throw new Error("font");
   const buf = await res.arrayBuffer();
   font = opentype.parse(buf);
+  fontCache[path] = font;
 }
 
 async function main() {
   statusEl = document.getElementById("preview-status");
+  readShareUrl();
   bindUi();
+  document.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("active", b.dataset.mode === state.mode));
+  document.querySelectorAll("[data-font]").forEach((b) => b.classList.toggle("active", b.dataset.font === state.font));
+  document.querySelectorAll("[data-shape]").forEach((b) => b.classList.toggle("active", b.dataset.shape === state.shape));
   initScene();
   updateUi();
   try {
@@ -441,10 +568,34 @@ async function main() {
   window.__konstruktor = {
     getState: () => ({ ...state }),
     getPrice: () => priceFor(state.qty),
+    getShareUrl: shareUrl,
+    setMode: (mode) => {
+      state.mode = mode === "pair" ? "pair" : "single";
+      document.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("active", b.dataset.mode === state.mode));
+      refreshModel();
+      updateUi();
+    },
+    setText2: (value) => {
+      state.text2 = String(value).slice(0, 12);
+      const input = document.getElementById("field-text2");
+      if (input) input.value = state.text2;
+      refreshModel();
+      updateUi();
+    },
+    setFont: async (value) => {
+      state.font = value === "latin" ? "latin" : "cyrillic";
+      document.querySelectorAll("[data-font]").forEach((b) => b.classList.toggle("active", b.dataset.font === state.font));
+      await loadFont();
+      refreshModel();
+      updateUi();
+    },
     getOrderText: orderSummary,
     getTelegramUrl: telegramUrl,
     canvasStats,
     downloadStl,
+    pauseRotate: () => {
+      if (controls) controls.autoRotate = false;
+    },
     setText: (value) => {
       state.text = String(value).slice(0, 12);
       document.getElementById("field-text").value = state.text;
