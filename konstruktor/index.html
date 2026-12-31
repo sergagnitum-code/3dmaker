@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/3dmaker/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#14181d" />
+    <meta name="google-site-verification" content="kWdoqQQ9OdA3rZMzCJrnXw12wJaSKzpkgUbX_wTbltQ" />
+    <link rel="stylesheet" href="/3dmaker/fonts/google-fonts.css" />
+    <title>Конструктор іменного брелока — 3D-друк Хмельницький</title>
+    <meta name="description" content="Створіть іменний брелок онлайн: кирилиця або латиниця, форма, кольори PLA і жива 3D-модель. 120 грн, два — 200 грн. Друк у Хмельницькому за 1–2 дні." />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://sergagnitum-code.github.io/3dmaker/konstruktor/" />
+    <meta property="og:title" content="Конструктор іменного брелока — 3D-друк Хмельницький" />
+    <meta property="og:description" content="Створіть іменний брелок онлайн: кирилиця або латиниця, форма, кольори PLA і жива 3D-модель. 120 грн, два — 200 грн." />
+    <meta property="og:url" content="https://sergagnitum-code.github.io/3dmaker/konstruktor/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://sergagnitum-code.github.io/3dmaker/og/23_brelok_imeni.jpg" />
+    <meta property="og:image:alt" content="Конструктор іменного брелока 3Dmaker" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Конструктор іменного брелока — 3D-друк Хмельницький" />
+    <meta name="twitter:description" content="Створіть іменний брелок онлайн і замовте друк у Хмельницькому. 120 грн, два — 200 грн." />
+    <meta name="twitter:image" content="https://sergagnitum-code.github.io/3dmaker/og/23_brelok_imeni.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Конструктор іменного брелока","url":"https://sergagnitum-code.github.io/3dmaker/konstruktor/","applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":"uk-UA","description":"Онлайн-конструктор іменного брелока з 3D-переглядом. Друк у Хмельницькому, доставка Новою поштою.","offers":{"@type":"Offer","priceCurrency":"UAH","price":"120","availability":"https://schema.org/InStock","url":"https://sergagnitum-code.github.io/3dmaker/konstruktor/"},"provider":{"@type":"LocalBusiness","name":"3Dmaker","telephone":"+380932817573","address":{"@type":"PostalAddress","addressLocality":"Хмельницький","addressCountry":"UA"}}}</script>
+    <link rel="stylesheet" href="/3dmaker/assets/index-4oVDwGrN.css" />
+    <link rel="stylesheet" href="/3dmaker/assets/konstruktor.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/3dmaker/vendor/three/build/three.module.js",
+          "three/addons/": "/3dmaker/vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="/3dmaker/"><span class="brand-mark" aria-hidden="true"></span><span><strong>3Dmaker</strong><small>Хмельницький</small></span></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Меню</button>
+        <nav id="site-nav" class="nav">
+          <a href="/3dmaker/katalog/">Каталог</a>
+          <a href="/3dmaker/yalynkovi-prykrasy/">Прикраси</a>
+          <a href="/3dmaker/den-zakokhanykh/">До Дня закоханих</a>
+          <a href="/3dmaker/dostavka/">Доставка</a>
+          <a href="/3dmaker/dostavka/#biznes">Для бізнесу</a>
+          <a href="/3dmaker/blog/">Блог</a>
+          <a href="/3dmaker/konstruktor/">Конструктор</a>
+          <a class="nav-cta" href="https://t.me/AgnitSet" target="_blank" rel="noreferrer">Telegram</a>
+        </nav>
+      </header>
+      <main class="konstruktor">
+        <div class="section-head">
+          <p class="eyebrow">Конструктор</p>
+          <h1>Конструктор іменного брелока</h1>
+          <p>Введіть ім’я кирилицею або латиницею, оберіть форму й кольори. Модель одразу видно в 3D. Один брелок — 120 грн, два — 200 грн. Виготовлення 1–2 дні, доставка Новою поштою за тарифами перевізника.</p>
+        </div>
+        <div class="konstruktor-layout">
+          <section class="preview-card" aria-label="3D-перегляд брелока">
+            <canvas id="preview"></canvas>
+            <div class="preview-status" id="preview-status">Готуємо 3D-перегляд…</div>
+          </section>
+          <section class="config-card">
+            <label>Ім’я або напис
+              <input id="field-text" type="text" maxlength="12" autocomplete="off" />
+            </label>
+            <label>Другий рядок або дата, необов’язково
+              <input id="field-line2" type="text" maxlength="12" autocomplete="off" placeholder="наприклад 14.02" />
+            </label>
+            <div class="field">Форма
+              <div class="choice-row">
+                <button class="choice active" type="button" data-shape="rounded">Прямокутник</button>
+                <button class="choice" type="button" data-shape="heart">Серце</button>
+                <button class="choice" type="button" data-shape="circle">Коло</button>
+                <button class="choice" type="button" data-shape="text">Лише напис</button>
+              </div>
+            </div>
+            <div class="field">Колір основи
+              <div class="swatches" id="base-colors"></div>
+            </div>
+            <div class="field">Колір напису
+              <div class="swatches" id="text-colors"></div>
+            </div>
+            <label>Кількість
+              <input id="field-qty" type="number" min="1" max="20" value="1" />
+            </label>
+            <div class="price-box">
+              <strong id="price-total">120 грн</strong>
+              <span id="price-note">1 брелок — 120 грн</span>
+              <span>Серце коштує так само. Доставка Новою поштою — за тарифами перевізника.</span>
+            </div>
+            <pre class="order-summary" id="order-summary"></pre>
+            <div class="hero-actions">
+              <a class="btn btn-primary" id="btn-telegram" href="https://t.me/AgnitSet" target="_blank" rel="noreferrer">Замовити в Telegram</a>
+              <a class="btn btn-ghost" id="btn-viber" href="viber://chat?number=%2B380932817573">Замовити в Viber</a>
+              <a class="btn btn-ghost" id="btn-phone" href="tel:+380932817573">+38 093 281 75 73</a>
+            </div>
+            <button class="btn btn-ghost" id="btn-stl" type="button">Завантажити STL</button>
+            <p class="hint">Немає принтера? Надрукуємо за 1–2 дні. Telegram: <a href="https://t.me/AgnitSet" target="_blank" rel="noreferrer">@AgnitSet</a>.</p>
+          </section>
+        </div>
+      </main>
+      <footer class="footer">
+        <div><strong>3Dmaker</strong><p>Сергій Глущенко, Хмельницький. 3D друк у Хмельницькому, доставка Новою поштою по Україні.</p></div>
+        <div class="footer-links">
+          <a href="tel:+380932817573">+38 093 281 75 73</a>
+          <a href="viber://chat?number=%2B380932817573">Viber</a>
+          <a href="https://t.me/AgnitSet" target="_blank" rel="noreferrer">Telegram @AgnitSet</a>
+          <a href="/3dmaker/dostavka/">Доставка та оплата</a>
+          <a href="/3dmaker/blog/">Блог</a>
+        </div>
+      </footer>
+      <div class="mobile-bar">
+        <a href="https://t.me/AgnitSet" target="_blank" rel="noreferrer">Telegram</a>
+        <a href="viber://chat?number=%2B380932817573">Viber</a>
+        <a href="tel:+380932817573">Дзвінок</a>
+      </div>
+    </div>
+    <script type="module" src="/3dmaker/assets/konstruktor.js"></script>
+  </body>
+</html>
