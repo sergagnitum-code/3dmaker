@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sergagnitum-code.github.io/3dmaker/sitemap.xml
